@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Odbrojavanje do tombole</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #ff69b4; /* roze font */
+            text-align: center;
+            overflow: hidden; /* sakrijemo scroll za konfete */
+        }
+
+        h1 {
+            font-size: 6vw;
+            margin: 20px 0;
+        }
+
+        #timer {
+            font-size: 12vw;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .emojis {
+            font-size: 6vw;
+            animation: blink 1.5s infinite alternate;
+        }
+
+        @keyframes blink {
+            0% {opacity: 0.6;}
+            100% {opacity: 1;}
+        }
+
+        /* Konfete */
+        .confetti {
+            position: absolute;
+            top: -10px;
+            font-size: 2vw;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes fall {
+            0% {transform: translateY(0) rotate(0deg);}
+            100% {transform: translateY(110vh) rotate(360deg);}
+        }
+    </style>
+</head>
+<body>
+
+<div class="emojis">🎄✨🎉🎁⛄🥂✨🎄</div>
+<h1>ОДБРОЈАВАЊЕ ДО ТОМБОЛЕ:</h1>
+<div id="timer">--:--:--</div>
+<div class="emojis">✨🎁🎉🎄🥂⛄🎉✨</div>
+
+<!-- Konfete će se generisati preko JS -->
+<script>
+
+const targetDate = new Date("2026-12-25T17:00:00");
+
+function updateCountdown() {
+    const now = new Date();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+        document.getElementById("timer").textContent = "00:00:00";
+        return;
+    }
+
+
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("timer").textContent =
+        String(hours).padStart(2, "0") + ":" +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+
+
+
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Generisanje konfeta
+    const confettiEmojis = ["🎉","✨","🎁","🎄","⛄","🥂"];
+    const numConfetti = 30;
+
+    for (let i = 0; i < numConfetti; i++) {
+        const conf = document.createElement("div");
+        conf.classList.add("confetti");
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.fontSize = (1 + Math.random()*3) + "vw";
+        conf.style.animationDuration = (3 + Math.random()*5) + "s";
+        conf.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+        document.body.appendChild(conf);
+    }
+</script>
+
+</body>
+</html>
